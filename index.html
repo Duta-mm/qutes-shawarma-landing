@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ქუთეს შაურმა | Qutes Shaurma Official</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://imageproxy.wolt.com/assets/67332fc246fd66130c63e0c3">
+    <!-- Performance: no blocking font CSS; use system font stack -->
+    <link rel="preconnect" href="https://imageproxy.wolt.com" crossorigin>
+    <link rel="preload" as="image" href="https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b81db404-1e15-11f1-8a8e-564e6a5c2da7_3.jpg_c_20260312171644?w=1100" fetchpriority="high">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+
+    <style>
+        :root {
+            --primary-red: #c9151e;
+            --white: #ffffff;
+            --fresh-gray: #e8edf2; /* ცოცხალი ნაცრისფერი ფონი */
+            --soft-gray: #f2f5f7;
+            --wolt-blue: #00c2e8;
+            --glovo-yellow: #ffc244;
+            --bolt-green: #34c759;
+            --text-dark: #1a1a1a;
+            --text-muted: #555555;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #f7f9fb 0, var(--fresh-gray) 34%, #dde4ea 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+
+        /* Balanced optimization: keep photos proportional, never stretched */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .hero-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-img img {
+            display: block;
+            width: 100%;
+            height: auto !important;
+            max-height: 620px;
+            object-fit: contain !important;
+            object-position: center;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+        .ad-image {
+            width: 100%;
+            height: auto !important;
+            object-fit: contain !important;
+        }
+        .menu-card img {
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* --- Header / Navbar --- */
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo-box img {
+            height: 55px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .logo-box span {
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-socials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .header-socials a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.15rem;
+            box-shadow: 0 8px 20px rgba(201, 21, 30, .18);
+            transition: var(--transition);
+        }
+
+        .header-socials a:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: #a31118;
+        }
+
+        .social-svg {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            vertical-align: middle;
+            flex: 0 0 20px;
+        }
+
+        .contact-item .social-svg,
+        .footer-socials .social-svg {
+            color: var(--primary-red);
+            margin-bottom: 12px;
+        }
+
+        .header-socials .social-svg {
+            color: #fff;
+            margin: 0;
+        }
+
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            color: var(--text-dark);
+        }
+
+        .nav-btn i {
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+
+        .nav-btn-order {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 12px 22px;
+        }
+
+        .nav-btn-order i {
+            color: var(--white);
+        }
+
+        .nav-btn-order:hover {
+            background: #a31118;
+            transform: translateY(-2px);
+        }
+
+
+
+        .order-delivery-icon,
+        .order-delivery-icon-svg,
+        .nearest-location-icon {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 22px;
+            opacity: 1;
+        }
+
+        .order-delivery-icon-svg {
+            color: #ffffff;
+            transform: scale(1.14);
+        }
+
+        .nearest-location-icon {
+            color: var(--primary-red);
+        }
+
+        .menu-marquee-section {
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+        }
+
+        .menu-marquee-section.dragging {
+            cursor: grabbing;
+        }
+
+        .menu-marquee-section.dragging .marquee-container,
+        .menu-marquee-section:active .marquee-container {
+            animation-play-state: paused;
+        }
+
+        .branch-card a,
+        .nearest-result a,
+        .nav-btn,
+        .delivery-option {
+            text-decoration: none !important;
+        }
+
+
+
+        /* Speed optimization: reserve space and avoid rendering offscreen sections too early */
+        .about-section, .ad-showcase, .reviews-section, .contact-section {
+            content-visibility: auto;
+            contain-intrinsic-size: 800px;
+        }
+        .hero-img img, .menu-card img, .ad-image {
+            background: #f2f5f7;
+        }
+
+        @media (max-width: 768px) {
+            .menu-marquee-section {
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .menu-marquee-section::-webkit-scrollbar {
+                display: none;
+            }
+
+            .marquee-container {
+                animation: marquee 320s linear infinite;
+                padding: 0 20px;
+                cursor: grab;
+            }
+
+            .menu-card {
+                flex: 0 0 260px;
+            }
+        }
+
+        .icon { display:inline-flex; align-items:center; justify-content:center; line-height:1; }
+
+        @media (max-width: 768px) {
+            .nav-btn .nearest-location-icon,
+            .nav-btn-order .order-delivery-icon-svg {
+                width: 28px;
+                height: 28px;
+                flex-basis: 28px;
+            }
+
+            .nav-btn-order {
+                min-width: 56px;
+                min-height: 56px;
+                justify-content: center;
+            }
+
+            .menu-scroll-wrap {
+                scroll-behavior: auto;
+                overscroll-behavior-x: contain;
+                touch-action: pan-x pan-y;
+            }
+        }
+
+
+        .hamburger {
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: var(--transition);
+            background: transparent;
+            border: 0;
+            color: var(--text-dark);
+        }
+
+        .hamburger:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Order Dropdown --- */
+        .order-dropdown {
+            position: absolute;
+            top: 100px;
+            right: 80px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            width: 250px;
+            z-index: 1001;
+            border: 1px solid #eee;
+        }
+
+        .order-dropdown.active {
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .delivery-option:hover {
+            background: var(--fresh-gray);
+        }
+
+        .delivery-option img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 60px 0;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top left, #f7f9fb 0, #e8edf2 55%, #dfe6ec 100%);
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--fresh-gray);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hero-img img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        /* --- Menu Marquee Carousel --- */
+        .menu-marquee-section {
+            padding: 80px 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            background: var(--fresh-gray);
+        }
+
+        .menu-marquee-section::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 38px;
+            position: relative;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .marquee-container {
+            display: flex;
+            gap: 30px;
+            width: max-content;
+            animation: marquee 320s linear infinite;
+        }
+
+        .marquee-container:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .menu-card {
+            background: var(--white);
+            width: 280px;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-card img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        /* --- Fullscreen Hamburger Menu --- */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://lot.ge/storage/venue/41/611a99b9a3a08.jpg') no-repeat center center/cover;
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-overlay::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .menu-overlay.active {
+            display: flex;
+        }
+
+        .menu-content {
+            position: relative;
+            z-index: 2001;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .close-menu {
+            background: transparent;
+            border: 0;
+            position: absolute;
+            top: -100px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--primary-red);
+            cursor: pointer;
+        }
+
+        .overlay-links {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .overlay-links a {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .overlay-links a:hover {
+            color: var(--primary-red);
+            transform: scale(1.1);
+        }
+
+        .overlay-links i {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+        }
+
+        .overlay-socials {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 2rem;
+        }
+
+        .overlay-socials a {
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .overlay-socials a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Product Detail Modal --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 25px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            animation: modalPop 0.3s ease;
+        }
+
+        .modal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-details {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-details h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .modal-price {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .modal-order-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-close-btn {
+            background: transparent;
+            border: 0;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* --- Map Section --- */
+        .map-section {
+            padding: 80px 0;
+            background: var(--fresh-gray);
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .branch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .branch-card {
+            background: var(--fresh-gray);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .map-iframe {
+            height: 500px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--white);
+        }
+
+        #allBranchesMap { width: 100%; height: 100%; min-height: 500px; }
+        .leaflet-popup-content { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-weight: 700; }
+
+        /* Fixes: keep Leaflet buttons from covering the sticky header and remove unwanted link underlines */
+        a, a:visited, a:hover, a:active {
+            text-decoration: none !important;
+        }
+        .leaflet-control-zoom {
+            display: none !important;
+        }
+        .leaflet-top, .leaflet-bottom, .leaflet-control-container {
+            z-index: 10 !important;
+        }
+        .branch-card .nav-btn, .nearest-result .nav-btn {
+            text-decoration: none !important;
+            border-bottom: none !important;
+            outline: none !important;
+        }
+
+
+
+        .ad-showcase {
+            padding: 35px 0 75px;
+            background: var(--fresh-gray);
+        }
+        .ad-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 28px;
+            align-items: center;
+        }
+        .ad-copy {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 34px;
+            box-shadow: var(--shadow);
+        }
+        .ad-copy h3 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; }
+        .ad-copy p { color: var(--text-muted); line-height: 1.7; font-size: 1.05rem; }
+        .ad-image { width: 100%; border-radius: 30px; box-shadow: 0 18px 45px rgba(0,0,0,.14); display: block; }
+
+        .delivery-option.wolt-btn, .modal-order-btns .wolt-btn { background: var(--wolt-blue); color: #ffffff; }
+        .delivery-option.glovo-btn, .modal-order-btns .glovo-btn { background: var(--glovo-yellow); color: #1a1a1a; }
+        .delivery-option.bolt-btn, .modal-order-btns .bolt-btn { background: var(--bolt-green); color: #ffffff; }
+        .delivery-option.wolt-btn:hover, .delivery-option.glovo-btn:hover, .delivery-option.bolt-btn:hover { transform: translateY(-2px); filter: brightness(0.96); }
+
+        .about-section, .reviews-section, .contact-section {
+            padding: 80px 0;
+            background: var(--fresh-gray);
+        }
+
+        .about-card, .contact-card, .reviews-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            background: var(--fresh-gray);
+            border-radius: 18px;
+            padding: 22px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 800;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover { transform: translateY(-5px); box-shadow: var(--shadow); color: var(--primary-red); }
+        .contact-item i { color: var(--primary-red); font-size: 1.5rem; margin-bottom: 12px; display: block; }
+        .contact-item span { display: block; color: var(--text-muted); font-size: 0.92rem; font-weight: 600; margin-top: 8px; word-break: break-word; }
+
+        .reviews-stage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #f9fafb, #e6ebf0);
+            padding: 24px;
+            min-height: 360px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-stage::before {
+            content: '★★★★★';
+            position: absolute;
+            right: 25px;
+            top: 10px;
+            font-size: 5rem;
+            opacity: .06;
+            color: var(--primary-red);
+            font-weight: 900;
+        }
+
+        .floating-review {
+            position: relative;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.07);
+            border: 1px solid rgba(201,21,30,.08);
+            animation: reviewPop 10s ease-in-out infinite;
+        }
+
+        .floating-review:nth-child(2), .floating-review:nth-child(5) { animation-delay: 1.5s; }
+        .floating-review:nth-child(3), .floating-review:nth-child(6) { animation-delay: 3s; }
+
+        .review-stars { color: #ffc107; font-size: 1.15rem; margin-bottom: 10px; letter-spacing: 1px; }
+        .review-author { font-weight: 900; margin-bottom: 8px; color: var(--text-dark); }
+        .review-text { color: var(--text-muted); line-height: 1.55; }
+
+        @keyframes reviewPop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            45% { transform: translateY(-7px) scale(1.015); }
+        }
+
+        .nearest-result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 18px;
+            background: var(--fresh-gray);
+            display: none;
+        }
+
+        .nearest-result.active { display: block; animation: slideIn .3s ease; }
+        .nearest-map { margin-top: 15px; height: 380px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+        .nearest-map iframe { width: 100%; height: 100%; border: 0; }
+
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .reviews-stage { grid-template-columns: 1fr; min-height: auto; }
+            .ad-wrap { grid-template-columns: 1fr; }
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--white);
+            padding: 60px 0 30px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 20px;
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+
+        .footer-socials a { color: var(--text-dark); }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(201, 21, 30, 0.4);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        @media (max-width: 992px) {
+            .hero-container, .modal-content, .map-grid, .footer-content { grid-template-columns: 1fr; }
+            .modal-content { height: 90vh; overflow-y: auto; }
+            .nav-btn span { display: none; }
+            .header-socials { display: none; }
+            .header { height: 80px; }
+        }
+
+
+        /* v12: keep menu title fixed and make only cards scroll */
+        .menu-marquee-section {
+            overflow: hidden !important;
+            position: relative;
+        }
+
+        .menu-marquee-section .section-title {
+            position: sticky;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .menu-scroll-wrap {
+            overflow-x: auto;
+            overflow-y: hidden;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+            cursor: grab;
+        }
+
+        .menu-scroll-wrap.dragging {
+            cursor: grabbing;
+        }
+
+        .menu-scroll-wrap::-webkit-scrollbar {
+            display: none;
+        }
+
+        .menu-scroll-wrap {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-marquee-section {
+                overflow: hidden !important;
+                padding-top: 56px;
+                padding-bottom: 56px;
+                min-height: 520px;
+            }
+
+            .menu-marquee-section .section-title {
+                margin-bottom: 28px;
+                font-size: 2.05rem;
+                line-height: 1.15;
+            }
+
+            .menu-scroll-wrap {
+                padding-left: 0;
+                padding-right: 0;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+            }
+
+            .marquee-container {
+                animation: marquee 420s linear infinite !important;
+                padding: 0 18px;
+                cursor: grab;
+                will-change: transform;
+            }
+
+            .menu-card {
+                width: 245px;
+                flex: 0 0 245px;
+                padding: 16px;
+            }
+
+            .menu-card img {
+                width: 190px;
+                height: 190px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-content">
+            <a href="#" class="logo-box" onclick="restartSite(event)">
+                <img src="https://imageproxy.wolt.com/assets/67332fc246fd66130c63e0c3" alt="ქუთეს შაურმა" width="55" height="55" loading="eager" fetchpriority="high" decoding="async">
+                <span>ქუთეს შაურმა</span>
+            </a>
+            
+            <div class="header-socials" aria-label="სოციალური ქსელები">
+                <a href="https://www.facebook.com/Qutes.Shaurma" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 8.2V6.7c0-.7.5-1.1 1.2-1.1h1.4V3.1c-.7-.1-1.5-.2-2.2-.2-2.3 0-3.9 1.4-3.9 4v1.3H8.1v2.8h2.6v7.9h3.1v-7.9h2.5l.4-2.8h-2.5z" fill="currentColor"/></svg></a>
+                <a href="https://www.instagram.com/qutes_shaurma/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 2.8h8.8c2.6 0 4.8 2.1 4.8 4.8v8.8c0 2.6-2.1 4.8-4.8 4.8H7.6c-2.6 0-4.8-2.1-4.8-4.8V7.6c0-2.6 2.1-4.8 4.8-4.8zm0 2A2.8 2.8 0 0 0 4.8 7.6v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8H7.6zm4.4 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2zm0 2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zm4.4-2.7a1 1 0 1 1 0 2.1 1 1 0 0 1 0-2.1z" fill="currentColor"/></svg></a>
+                <a href="https://www.tiktok.com/@qutes.shaurma" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.5 3.6 3.6 3.8v3.1c-1.3.1-2.4-.3-3.5-1v5.7c0 3.1-2 5.4-5.2 5.4-3 0-5.3-2.1-5.3-4.9 0-3.2 2.5-5.2 5.9-5v3.2c-1.5-.2-2.7.5-2.7 1.8 0 1.1.9 1.8 2 1.8 1.4 0 2.1-.8 2.1-2.4V3h3.1z" fill="currentColor"/></svg></a>
+            </div>
+            
+            <div class="nav-right">
+                <button class="nav-btn" onclick="findNearest()" aria-label="უახლოესი რესტორანი">
+                    <svg class="nearest-location-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.4c-3.5 0-6.3 2.8-6.3 6.3 0 4.6 6.3 12.9 6.3 12.9s6.3-8.3 6.3-12.9c0-3.5-2.8-6.3-6.3-6.3zm0 8.7a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8z" fill="currentColor"/>
+                    </svg>
+                    <span>უახლოესი რესტორანი</span>
+                </button>
+                <button class="nav-btn nav-btn-order" id="orderButton" onclick="toggleOrderDropdown(event)" aria-label="შეუკვეთე ახლავე">
+                    <svg class="order-delivery-icon-svg" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M9 38h23.5l5.5-11h8.2l5.7 11H56v6h-7.1a8.9 8.9 0 0 1-17.3 0H28a8.9 8.9 0 0 1-17.3 0H9v-6zm10.4 11a4.4 4.4 0 1 0 0-8.8 4.4 4.4 0 0 0 0 8.8zm20.9 0a4.4 4.4 0 1 0 0-8.8 4.4 4.4 0 0 0 0 8.8z" fill="currentColor"/>
+                        <path d="M12 17h18.8c3.1 0 5.6 2.5 5.6 5.6v2.1L31 35H9.5l2.5-18zm5 5-1.2 8h11.9l3.2-6.1c.5-.9-.2-1.9-1.2-1.9H17z" fill="currentColor"/>
+                        <path d="M39 17h8.7l6 10.5h-8.1L39 17z" fill="currentColor" opacity=".92"/>
+                    </svg>
+                    <span>შეუკვეთე ახლავე</span>
+                </button>
+                <button class="hamburger" onclick="toggleMenu()" aria-label="მენიუს გახსნა" type="button">
+                    <span class="icon" aria-hidden="true">☰</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Order Dropdown -->
+        <div class="order-dropdown" id="orderDropdown">
+            <a href="https://wolt.com/en/geo/tbilisi/district/didi-dighomi/tbilisi-qutessharuma-list" target="_blank" rel="noopener" class="delivery-option wolt-btn">
+                <img src="assets/embedded_2.png" width="225" height="225" alt="Wolt" loading="lazy" decoding="async">
+                Wolt
+            </a>
+            <a href="https://glovoapp.com/ka/ge/tbilisi/stores/qutes-shaurma-tbi" target="_blank" rel="noopener" class="delivery-option glovo-btn">
+                <img src="assets/embedded_3.png" width="225" height="225" alt="Glovo" loading="lazy" decoding="async">
+                Glovo
+            </a>
+            <a href="https://food.bolt.eu/en/15-tbilisi/p/120791-qutes-shaurma/" target="_blank" rel="noopener" class="delivery-option bolt-btn">
+                <img src="assets/embedded_4.png" width="225" height="225" alt="Bolt Food" loading="lazy" decoding="async">
+                Bolt Food
+            </a>
+        </div>
+    </header>
+
+    <!-- Fullscreen Menu -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-content">
+            <button class="close-menu" onclick="toggleMenu()" aria-label="მენიუს დახურვა" type="button">&times;</button>
+            <nav class="overlay-links">
+                <a href="#home" onclick="toggleMenu()"><span class="icon" aria-hidden="true">⌂</span> მთავარი</a>
+                <a href="#menu" onclick="toggleMenu()"><span class="icon" aria-hidden="true">🍴</span> მენიუ</a>
+                <a href="#locations" onclick="toggleMenu()"><span class="icon" aria-hidden="true">📍</span> ლოკაციები</a>
+                <a href="#about" onclick="toggleMenu()"><span class="icon" aria-hidden="true">i</span> ჩვენ შესახებ</a>
+                <a href="#contact" onclick="toggleMenu()"><span class="icon" aria-hidden="true">☎</span> კონტაქტი</a>
+                <a href="#reviews" onclick="toggleMenu()"><span class="icon" aria-hidden="true">★</span> შეფასებები</a>
+            </nav>
+            <div class="overlay-socials">
+                <a href="https://www.facebook.com/Qutes.Shaurma" target="_blank" rel="noopener" aria-label="Facebook"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 8.2V6.7c0-.7.5-1.1 1.2-1.1h1.4V3.1c-.7-.1-1.5-.2-2.2-.2-2.3 0-3.9 1.4-3.9 4v1.3H8.1v2.8h2.6v7.9h3.1v-7.9h2.5l.4-2.8h-2.5z" fill="currentColor"/></svg></a>
+                <a href="https://www.instagram.com/qutes_shaurma/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 2.8h8.8c2.6 0 4.8 2.1 4.8 4.8v8.8c0 2.6-2.1 4.8-4.8 4.8H7.6c-2.6 0-4.8-2.1-4.8-4.8V7.6c0-2.6 2.1-4.8 4.8-4.8zm0 2A2.8 2.8 0 0 0 4.8 7.6v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8H7.6zm4.4 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2zm0 2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zm4.4-2.7a1 1 0 1 1 0 2.1 1 1 0 0 1 0-2.1z" fill="currentColor"/></svg></a>
+                <a href="https://www.tiktok.com/@qutes.shaurma" target="_blank" rel="noopener" aria-label="TikTok"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.5 3.6 3.6 3.8v3.1c-1.3.1-2.4-.3-3.5-1v5.7c0 3.1-2 5.4-5.2 5.4-3 0-5.3-2.1-5.3-4.9 0-3.2 2.5-5.2 5.9-5v3.2c-1.5-.2-2.7.5-2.7 1.8 0 1.1.9 1.8 2 1.8 1.4 0 2.1-.8 2.1-2.4V3h3.1z" fill="currentColor"/></svg></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1 class="hero-title">ქუთეს <span style="color: var(--primary-red);">შაურმა</span></h1>
+                <p class="hero-subtitle">უგემრიელესი შაურმა თბილისში — დიდი პორციები, სწრაფი მომსახურება და ხელმისაწვდომი ფასები.</p>
+                <div class="badges">
+                    <div class="badge">⭐ 4.2 შეფასება</div>
+                    <div class="badge">💬 330 მიმოხილვა</div>
+                    <div class="badge">💰 10-20 ₾</div>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#menu" class="nav-btn nav-btn-order" style="text-decoration: none;">შეკვეთა</a>
+                    <a href="#menu" class="nav-btn" style="border: 2px solid var(--primary-red); color: var(--primary-red); padding: 12px 22px;">მენიუ</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b81db404-1e15-11f1-8a8e-564e6a5c2da7_3.jpg_c_20260312171644?w=1100" alt="Shaurma" loading="eager" decoding="async" fetchpriority="high">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Carousel -->
+    <section class="menu-marquee-section" id="menu">
+        <h2 class="section-title">ჩვენი მენიუ</h2>
+        <div class="menu-scroll-wrap" id="menuScrollArea">
+            <div class="marquee-container" id="marqueeTrack">
+                <!-- Items duplicated for infinite effect -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Locations -->
+    <section class="map-section" id="locations">
+        <div class="map-grid">
+            <div class="location-info">
+                <h2 style="font-size: 2.2rem; font-weight: 900; margin-bottom: 30px;">ჩვენი ლოკაციები</h2>
+                <div class="branch-list" id="branchList">
+                    <!-- Branches here -->
+                </div>
+                <div class="nearest-result" id="nearestResult"></div>
+            </div>
+            <div class="map-iframe">
+                <div id="allBranchesMap"></div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <div class="about-card">
+            <h2 class="section-title" style="margin-bottom: 25px;">ჩვენ შესახებ</h2>
+            <p><strong>ქუთეს შაურმა</strong> — როცა საუკეთესო შაურმას ეძებ: სუფთა ინგრედიენტები, უხვი პორცია და ის არომატი, რომლის გამოც ისევ ბრუნდები.</p>
+            <p>ვარკეთილი, საბურთალო, ორთაჭალა და სხვა ფილიალები გელოდებათ ადგილზე, შეკვეთა კი შეგიძლიათ Wolt, Glovo და Bolt Food-ით.</p>
+        </div>
+    </section>
+
+    <!-- Promo Ad -->
+    <section class="ad-showcase" id="promo">
+        <div class="ad-wrap">
+            <div class="ad-copy">
+                <h3>ქუთეს შაურმა — ქალაქში საუკეთესო გემოები!</h3>
+                <p>გემო, რომელსაც ერთხელ გასინჯავ და ისევ დაუბრუნდები.</p>
+                <a href="#menu" class="nav-btn nav-btn-order" style="display:inline-flex;text-decoration:none;margin-top:18px;">მენიუს ნახვა</a>
+            </div>
+            <img class="ad-image" src="assets/promo.webp" alt="ქუთეს შაურმის რეკლამა" loading="lazy" decoding="async">
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-card">
+            <h2 class="section-title" style="margin-bottom: 25px;">შეფასებები</h2>
+            <div class="reviews-stage" id="reviewsStage"></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="contact-card">
+            <h2 class="section-title" style="margin-bottom: 15px;">კონტაქტი</h2>
+            <p style="text-align:center; color:var(--text-muted);">დაგვიკავშირდით ან გამოგვყევით სოციალურ ქსელებში.</p>
+            <div class="contact-grid">
+                <a class="contact-item" href="tel:+995571512651"><span class="icon" aria-hidden="true">☎</span> ტელეფონი <span>571 51 26 51</span></a>
+                <a class="contact-item" href="https://www.facebook.com/Qutes.Shaurma" target="_blank" rel="noopener"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 8.2V6.7c0-.7.5-1.1 1.2-1.1h1.4V3.1c-.7-.1-1.5-.2-2.2-.2-2.3 0-3.9 1.4-3.9 4v1.3H8.1v2.8h2.6v7.9h3.1v-7.9h2.5l.4-2.8h-2.5z" fill="currentColor"/></svg> Facebook <span>Qutes Shaurma</span></a>
+                <a class="contact-item" href="https://www.instagram.com/qutes_shaurma/" target="_blank" rel="noopener"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 2.8h8.8c2.6 0 4.8 2.1 4.8 4.8v8.8c0 2.6-2.1 4.8-4.8 4.8H7.6c-2.6 0-4.8-2.1-4.8-4.8V7.6c0-2.6 2.1-4.8 4.8-4.8zm0 2A2.8 2.8 0 0 0 4.8 7.6v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8H7.6zm4.4 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2zm0 2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zm4.4-2.7a1 1 0 1 1 0 2.1 1 1 0 0 1 0-2.1z" fill="currentColor"/></svg> Instagram <span>@qutes_shaurma</span></a>
+                <a class="contact-item" href="https://www.tiktok.com/@qutes.shaurma" target="_blank" rel="noopener"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.5 3.6 3.6 3.8v3.1c-1.3.1-2.4-.3-3.5-1v5.7c0 3.1-2 5.4-5.2 5.4-3 0-5.3-2.1-5.3-4.9 0-3.2 2.5-5.2 5.9-5v3.2c-1.5-.2-2.7.5-2.7 1.8 0 1.1.9 1.8 2 1.8 1.4 0 2.1-.8 2.1-2.4V3h3.1z" fill="currentColor"/></svg> TikTok <span>@qutes.shaurma</span></a>
+                <a class="contact-item" href="#locations"><span class="icon" aria-hidden="true">📍</span> ფილიალები <span>ვარკეთილი, საბურთალო, ორთაჭალა და სხვა</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeModal()" aria-label="ფანჯრის დახურვა" type="button">&times;</button>
+            <div class="modal-img">
+                <img id="modalImg" src="" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="modal-details">
+                <h2 id="modalTitle"></h2>
+                <div class="modal-price" id="modalPrice"></div>
+                <div class="modal-order-btns">
+                    <a href="https://wolt.com/en/geo/tbilisi/district/didi-dighomi/tbilisi-qutessharuma-list" target="_blank" rel="noopener" class="nav-btn wolt-btn" style="text-decoration: none; justify-content: center;"><img src="assets/embedded_6.png" width="225" height="225" alt="Wolt" style="width:30px;height:30px;object-fit:contain;" loading="lazy" decoding="async"> Wolt</a>
+                    <a href="https://glovoapp.com/ka/ge/tbilisi/stores/qutes-shaurma-tbi" target="_blank" rel="noopener" class="nav-btn glovo-btn" style="text-decoration: none; justify-content: center;"><img src="assets/embedded_7.png" width="225" height="225" alt="Glovo" style="width:30px;height:30px;object-fit:contain;" loading="lazy" decoding="async"> Glovo</a>
+                    <a href="https://food.bolt.eu/en/15-tbilisi/p/120791-qutes-shaurma/" target="_blank" rel="noopener" class="nav-btn bolt-btn" style="text-decoration: none; justify-content: center;"><img src="assets/embedded_8.png" width="225" height="225" alt="Bolt Food" style="width:30px;height:30px;object-fit:contain;" loading="lazy" decoding="async"> Bolt Food</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <img src="https://imageproxy.wolt.com/assets/67332fc246fd66130c63e0c3" alt="Logo" width="60" height="60" style="height: 60px;width:auto;" loading="lazy" decoding="async">
+                <p style="color: var(--text-muted); margin-top: 15px;">ქართული შაურმის ქსელი, რომელიც გთავაზობთ ხარისხსა და საუკეთესო გემოს.</p>
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/Qutes.Shaurma" target="_blank" rel="noopener" aria-label="Facebook"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 8.2V6.7c0-.7.5-1.1 1.2-1.1h1.4V3.1c-.7-.1-1.5-.2-2.2-.2-2.3 0-3.9 1.4-3.9 4v1.3H8.1v2.8h2.6v7.9h3.1v-7.9h2.5l.4-2.8h-2.5z" fill="currentColor"/></svg></a>
+                    <a href="https://www.instagram.com/qutes_shaurma/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 2.8h8.8c2.6 0 4.8 2.1 4.8 4.8v8.8c0 2.6-2.1 4.8-4.8 4.8H7.6c-2.6 0-4.8-2.1-4.8-4.8V7.6c0-2.6 2.1-4.8 4.8-4.8zm0 2A2.8 2.8 0 0 0 4.8 7.6v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8H7.6zm4.4 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2zm0 2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zm4.4-2.7a1 1 0 1 1 0 2.1 1 1 0 0 1 0-2.1z" fill="currentColor"/></svg></a>
+                    <a href="https://www.tiktok.com/@qutes.shaurma" target="_blank" rel="noopener" aria-label="TikTok"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3c.3 2.2 1.5 3.6 3.6 3.8v3.1c-1.3.1-2.4-.3-3.5-1v5.7c0 3.1-2 5.4-5.2 5.4-3 0-5.3-2.1-5.3-4.9 0-3.2 2.5-5.2 5.9-5v3.2c-1.5-.2-2.7.5-2.7 1.8 0 1.1.9 1.8 2 1.8 1.4 0 2.1-.8 2.1-2.4V3h3.1z" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px; font-weight: 800;">კონტაქტი</h4>
+                <p><span class="icon" aria-hidden="true" style="color: var(--primary-red);">☎</span> 571 51 26 51</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px; font-weight: 800;">სამუშაო საათები</h4>
+                <p>ორშაბათი: 10:00 - 05:00</p>
+                <p>სამშაბათი: 10:00 - 05:00</p>
+                <p>ოთხშაბათი: 10:00 - 05:00</p>
+                <p>ხუთშაბათი: 10:00 - 05:00</p>
+                <p>პარასკევი: 10:00 - 05:00</p>
+                <p>შაბათი: 10:00 - 05:00</p>
+                <p>კვირა: 10:00 - 05:00</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 50px; color: #aaa; font-size: 0.8rem;">&copy; 2024 ქუთეს შაურმა. ყველა უფლება დაცულია.</p>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop" aria-label="ზემოთ დაბრუნება"><span class="icon" aria-hidden="true">↑</span></a>
+
+    <script>
+        function restartSite(event) {
+            event.preventDefault();
+            const cleanUrl = window.location.href.split('#')[0];
+            window.location.href = cleanUrl;
+            window.location.reload();
+        }
+
+        // Data
+        const menuItems = [
+            { name: "შაურმა ლავაშში სტანდარტული", price: "14 ₾", img: "https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b81db404-1e15-11f1-8a8e-564e6a5c2da7_3.jpg_c_20260312171644?w=360" },
+            { name: "შაურმა ბოქსი", price: "15 ₾", img: "https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b81c5064-1e15-11f1-8a8e-564e6a5c2da7_8.jpg_c_20260312171644?w=360" },
+            { name: "შაურმა პურში სტანდარტი", price: "14 ₾", img: "https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b81f014c-1e15-11f1-8a8e-564e6a5c2da7_48.jpg_c_20260312171644?w=360" },
+            { name: "ბულ დოგი ლავაშში", price: "11.50 ₾", img: "https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b8233078-1e15-11f1-8a8e-564e6a5c2da7_11.jpg_c_20260312171644?w=360" },
+            { name: "ბურგერ შაურმა", price: "11.00 ₾", img: "https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b82789e8-1e15-11f1-8a8e-564e6a5c2da7_10.jpg_c_20260312171644?w=360" },
+            { name: "კარტოფილი ფრი", price: "5 ₾", img: "https://imageproxy.wolt.com/menu/menu-images/620a22f8ff38615329b270ef/b828d7c6-1e15-11f1-8a8e-564e6a5c2da7_13.jpg_c_20260312171644?w=360" }
+        ];
+
+        const branches = [
+            { id: 1, name: "ვარკეთილი", address: "22 ჯავახეთის ქუჩა, თბილისი - ვარკეთილი 0114", mapUrl: "https://maps.app.goo.gl/bFgFaBUr8tAxWzTK6", lat: 41.6862531, lon: 44.8702924 },
+            { id: 2, name: "ორთაჭალა", address: "4 გორგასალის ქუჩა, თბილისი - ორთაჭალა", mapUrl: "https://maps.app.goo.gl/ofZGrE6AvT6NLJJz7", lat: 41.6815079, lon: 44.8241440 },
+            { id: 3, name: "საბურთალო", address: "4 ვახტანგ ჭაბუკიანის ქუჩა, თბილისი - საბურთალო", mapUrl: "https://maps.app.goo.gl/zxrDMb2bxsjYb67N9", lat: 41.7236906, lon: 44.7761365 },
+            { id: 4, name: "დიდუბე", address: "2 ფეიქართა ქუჩა, თბილისი - დიდუბე", mapUrl: "https://maps.app.goo.gl/GsytCqxSJVbceUCV6", lat: 41.7700729, lon: 44.7836423 },
+            { id: 5, name: "რუსთავი", address: "ჟიული შარტავას 6, რუსთავი 3700 - რუსთავი", mapUrl: "https://maps.app.goo.gl/gpK1k1yxfx5CDuGr8", lat: 41.5664848, lon: 44.9704728 }
+        ];
+
+        const reviews = [
+            { author: "GBN lashag", text: "უგემრიელესია, შაურმა მომინდება სულ აქედან ვუკვეთავ ხან ადგილზე მივირთმევ." },
+            { author: "ბესიკ ღავთაძე (besik gavtadze)", text: "ძალიან გემრიელია, რაც შაურმა მიჭამია სხვაგან ეს საუკეთესოა." },
+            { author: "nino Kavtaradze", text: "ისე შემომეჭამა, ფოტოს გადაღება ვერ მოვასწარი 😍 ქალაქში საუკეთესოა 👍" },
+            { author: "Mari Khachiperadze", text: "ადგილი სადაც უგემრიელეს შაურმას აკეთებენ ❤️🤝" },
+            { author: "shalva javakhishvili", text: "ერთ ერთი საუკეთესო შაურმაა ქალაქში." },
+            { author: "aleksandr mchedlishvili", text: "კარგი გარემო, კარგი ადამიანები და გემრიელი შაურმა!" },
+            { author: "Soso Terterashvili", text: "უგემრიელესია. გირჩევთ გასინჯოთ.." },
+            { author: "Zosimato", text: "საუკეთესო შაურმა თბილისში." },
+            { author: "Giorgi Khatiashvili", text: "ქალაქში ყველაზე გემრიელი შაურმა, საუკეთესო ხარისხის და ახალი პროდუქტებით დამზადებული. გირჩევთ." },
+            { author: "tsitsi iobashvili", text: "საუკეთესო შაურმა ოდესმე და კარტოფილი ფრიც საოცარია." }
+        ];
+
+
+        // Fill Marquee
+        const marqueeTrack = document.getElementById('marqueeTrack');
+        const fillMarquee = () => {
+            const allItems = Array(12).fill(menuItems).flat(); // ბევრი დუბლიკატი, რომ სქროლვისას მენიუ არ დამთავრდეს
+            allItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                card.innerHTML = `<img src="${item.img}" alt="${item.name}" width="220" height="220" loading="lazy" decoding="async"><h3>${item.name}</h3><p style="color:var(--primary-red); font-weight:800;">${item.price}</p>`;
+                card.onclick = () => openModal(item);
+                marqueeTrack.appendChild(card);
+            });
+        };
+        fillMarquee();
+
+        // Smooth endless horizontal menu scroll on mobile without CSS transform glitches
+        const setupEndlessMenuScroll = () => {
+            const area = document.getElementById('menuScrollArea');
+            if (!area || !marqueeTrack) return;
+
+            let singleSetWidth = 0;
+            let autoScrollPaused = false;
+            let lastFrameTime = null;
+            let isDraggingMenu = false;
+            let dragStartX = 0;
+            let dragStartScrollLeft = 0;
+            const dragSensitivity = 1.75;
+            const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+            const recalc = () => {
+                singleSetWidth = marqueeTrack.scrollWidth / 12;
+                if (!singleSetWidth) return;
+                if (mobileQuery.matches) {
+                    marqueeTrack.style.animation = 'none';
+                    marqueeTrack.style.transform = 'none';
+                    area.scrollLeft = singleSetWidth * 4;
+                } else {
+                    marqueeTrack.style.animation = '';
+                    marqueeTrack.style.transform = '';
+                    area.scrollLeft = 0;
+                }
+            };
+
+            const normalizeScroll = () => {
+                if (!singleSetWidth || !mobileQuery.matches) return;
+                if (area.scrollLeft < singleSetWidth * 2) {
+                    area.scrollLeft += singleSetWidth * 4;
+                } else if (area.scrollLeft > singleSetWidth * 8) {
+                    area.scrollLeft -= singleSetWidth * 4;
+                }
+            };
+
+            const autoScroll = (time) => {
+                if (lastFrameTime === null) lastFrameTime = time;
+                const delta = time - lastFrameTime;
+                lastFrameTime = time;
+
+                if (mobileQuery.matches && !autoScrollPaused && singleSetWidth) {
+                    // Very slow and smooth mobile movement: about 9px per second
+                    area.scrollLeft += delta * 0.009;
+                    normalizeScroll();
+                }
+                requestAnimationFrame(autoScroll);
+            };
+
+            area.addEventListener('scroll', normalizeScroll, { passive: true });
+            area.addEventListener('pointerdown', (event) => {
+                if (!mobileQuery.matches) return;
+                autoScrollPaused = true;
+                isDraggingMenu = true;
+                dragStartX = event.clientX;
+                dragStartScrollLeft = area.scrollLeft;
+                area.classList.add('dragging');
+                try { area.setPointerCapture(event.pointerId); } catch (e) {}
+            });
+            area.addEventListener('pointermove', (event) => {
+                if (!mobileQuery.matches || !isDraggingMenu) return;
+                const distance = (event.clientX - dragStartX) * dragSensitivity;
+                area.scrollLeft = dragStartScrollLeft - distance;
+                normalizeScroll();
+            });
+            const stopMenuDrag = () => {
+                isDraggingMenu = false;
+                autoScrollPaused = false;
+                area.classList.remove('dragging');
+            };
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt => {
+                area.addEventListener(evt, stopMenuDrag, { passive: true });
+            });
+            window.addEventListener('resize', recalc);
+            if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', recalc);
+
+            recalc();
+            requestAnimationFrame(autoScroll);
+        };
+
+        window.addEventListener('load', setupEndlessMenuScroll);
+
+        // Fill Branches
+        const branchList = document.getElementById('branchList');
+        branches.forEach(b => {
+            const card = document.createElement('div');
+            card.className = 'branch-card';
+            card.innerHTML = `<div><strong>${b.name}</strong><br><small>${b.address}</small></div><a href="${b.mapUrl}" target="_blank" rel="noopener" class="nav-btn" style="padding: 5px 12px; font-size: 0.8rem; background: #ddd;">რუკაზე</a>`;
+            branchList.appendChild(card);
+        });
+
+
+
+        // Interactive map with all locations at once
+        let branchMap, userMarker, nearestLine;
+        function initBranchMap() {
+            if (!window.L || branchMap || !document.getElementById('allBranchesMap')) return;
+            branchMap = L.map('allBranchesMap').setView([41.7151, 44.8271], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(branchMap);
+            const markers = branches.map(b => L.marker([b.lat, b.lon]).addTo(branchMap).bindPopup(`<strong>${b.name}</strong><br>${b.address}`));
+            const group = L.featureGroup(markers);
+            branchMap.fitBounds(group.getBounds().pad(0.18));
+        }
+        function loadLeafletAndInitMap() {
+            if (window.L) { initBranchMap(); return; }
+            if (window.__leafletLoading) return;
+            window.__leafletLoading = true;
+
+            const css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+            document.head.appendChild(css);
+
+            const script = document.createElement('script');
+            script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            script.defer = true;
+            script.onload = initBranchMap;
+            document.head.appendChild(script);
+        }
+
+        const mapElement = document.getElementById('allBranchesMap');
+        if ('IntersectionObserver' in window && mapElement) {
+            const mapObserver = new IntersectionObserver((entries) => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    loadLeafletAndInitMap();
+                    mapObserver.disconnect();
+                }
+            }, { rootMargin: '350px' });
+            mapObserver.observe(mapElement);
+        } else {
+            window.addEventListener('load', loadLeafletAndInitMap);
+        }
+
+        // Animated random reviews
+        const reviewsStage = document.getElementById('reviewsStage');
+        function renderRandomReviews() {
+            if (!reviewsStage) return;
+            reviewsStage.innerHTML = '';
+            const shuffled = [...reviews].sort(() => Math.random() - 0.5).slice(0, 6);
+            shuffled.forEach(r => {
+                const review = document.createElement('div');
+                review.className = 'floating-review';
+                review.innerHTML = `<div class="review-stars">⭐️⭐️⭐️⭐️⭐️</div><div class="review-author">${r.author}</div><div class="review-text">„${r.text}“</div>`;
+                reviewsStage.appendChild(review);
+            });
+        }
+        renderRandomReviews();
+        setInterval(renderRandomReviews, 12000);
+
+
+        // Controls
+        const toggleOrderDropdown = (event) => {
+            if (event) event.stopPropagation();
+            document.getElementById('orderDropdown').classList.toggle('active');
+        };
+        const toggleMenu = () => document.getElementById('menuOverlay').classList.toggle('active');
+        
+        const openModal = (item) => {
+            document.getElementById('modalImg').src = item.img;
+            document.getElementById('modalTitle').innerText = item.name;
+            document.getElementById('modalPrice').innerText = item.price;
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeModal = () => {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+
+        // Geolocation + nearest branch with on-site map
+        function getDistanceKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function findNearest() {
+            const resultBox = document.getElementById('nearestResult');
+            const locationsSection = document.getElementById('locations');
+            locationsSection.scrollIntoView({ behavior: 'smooth' });
+            resultBox.classList.add('active');
+            resultBox.innerHTML = '<strong>ლოკაციის დადგენა...</strong><br><small>გთხოვთ დაუშვათ ბრაუზერში ლოკაციაზე წვდომა.</small>';
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    const uLat = pos.coords.latitude;
+                    const uLon = pos.coords.longitude;
+                    let nearest = null;
+                    let minD = Infinity;
+
+                    branches.forEach(b => {
+                        const d = getDistanceKm(uLat, uLon, b.lat, b.lon);
+                        if (d < minD) { minD = d; nearest = b; }
+                    });
+                    if (branchMap && window.L) {
+                        if (userMarker) branchMap.removeLayer(userMarker);
+                        if (nearestLine) branchMap.removeLayer(nearestLine);
+                        userMarker = L.marker([uLat, uLon]).addTo(branchMap).bindPopup('თქვენი ლოკაცია').openPopup();
+                        nearestLine = L.polyline([[uLat, uLon], [nearest.lat, nearest.lon]], { weight: 4 }).addTo(branchMap);
+                        branchMap.fitBounds(L.featureGroup([userMarker, nearestLine]).getBounds().pad(0.25));
+                    }
+                    resultBox.innerHTML = `
+                        <h3 style="font-size:1.4rem; font-weight:900; margin-bottom:8px;">უახლოესი ფილიალი: ${nearest.name}</h3>
+                        <p><strong>მისამართი:</strong> ${nearest.address}</p>
+                        <p><strong>დაშორება:</strong> დაახლოებით ${minD.toFixed(2)} კმ</p>
+                        <a href="${nearest.mapUrl}" target="_blank" rel="noopener" class="nav-btn nav-btn-order" style="text-decoration:none; display:inline-flex; margin-top:10px;">Google Maps-ზე გახსნა</a>
+                    `;
+                }, () => {
+                    resultBox.innerHTML = 'ლოკაციაზე წვდომა არ არის დაშვებული. გთხოვთ აირჩიოთ ფილიალი სიიდან ან გახსნათ რუკა ხელით.';
+                });
+            } else {
+                resultBox.innerHTML = 'თქვენი ბრაუზერი ლოკაციის ფუნქციას არ უჭერს მხარს.';
+            }
+        }
+
+        // Back to top
+        const btt = document.getElementById('backToTop');
+        window.onscroll = () => {
+            if(window.scrollY > 400) btt.style.display = 'flex';
+            else btt.style.display = 'none';
+            if(window.scrollY > 100) document.getElementById('orderDropdown').classList.remove('active');
+        };
+
+        // Close dropdown on any free area tap/click
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('orderDropdown');
+            const orderButton = document.getElementById('orderButton');
+            if (dropdown && orderButton && !dropdown.contains(e.target) && !orderButton.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Touch / mouse drag support for the moving menu on mobile and desktop
+        const menuScrollArea = document.getElementById('menuScrollArea');
+        let menuDragging = false;
+        let menuStartX = 0;
+        let menuStartScroll = 0;
+
+        if (menuScrollArea) {
+            menuScrollArea.addEventListener('pointerdown', (e) => {
+                menuDragging = true;
+                menuScrollArea.classList.add('dragging');
+                if (marqueeTrack) marqueeTrack.style.animationPlayState = 'paused';
+                menuStartX = e.clientX;
+                menuStartScroll = menuScrollArea.scrollLeft;
+            });
+
+            menuScrollArea.addEventListener('pointermove', (e) => {
+                if (!menuDragging) return;
+                const diff = e.clientX - menuStartX;
+                menuScrollArea.scrollLeft = menuStartScroll - diff;
+            });
+
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt => {
+                menuScrollArea.addEventListener(evt, () => {
+                    menuDragging = false;
+                    menuScrollArea.classList.remove('dragging');
+                    if (marqueeTrack) marqueeTrack.style.animationPlayState = '';
+                });
+            });
+        }
+    </script>
+</body>
+</html>
